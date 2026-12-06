@@ -9,6 +9,14 @@ class C extends CI_Controller
 		$this->load->model('mofh');
 		$this->load->model('mailer');
 
+		$secret = (string) $this->mofh->get_password();
+		$key = (string) $this->input->get('key');
+		if($secret === '' || !hash_equals(hash_hmac('sha256', 'mofh_callback', $secret), $key))
+		{
+			show_404();
+			return;
+		}
+
 		if($this->input->post('username'))
 		{
 			$username = $this->input->post('username');
